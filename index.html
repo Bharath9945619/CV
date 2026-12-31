@@ -44,20 +44,63 @@ li::marker{color:var(--accent)}
 .connect a{color:var(--accent);overflow-wrap:anywhere}.btns a.main:hover{opacity:.9}
 .connect{text-align:center;background:var(--card);border-block:1px solid var(--line)}
 footer{text-align:center;color:var(--muted);font-size:14px;padding-block:28px}
+.float{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:4}
+.float span{position:absolute;font-size:2.4rem;opacity:.09;animation:drift 14s ease-in-out infinite}
+@keyframes drift{50%{transform:translate(18px,-36px) rotate(14deg)}}
+.tile{display:grid;place-items:center;width:56px;height:56px;border-radius:12px;background:var(--fg);color:var(--fill);font-weight:800;margin-bottom:14px;transition:transform .35s}
+.card{transition:transform .35s,border-color .35s,box-shadow .35s,background-color .35s}
+.card h3{transition:color .35s}
+.card:hover{transform:translateY(-6px);background:var(--glow);box-shadow:0 14px 48px rgba(37,99,217,.35)}
+.card:hover h3{color:var(--accent)}
+.card:hover .tile{transform:rotate(-8deg) scale(1.1)}
+.eye::after{content:"";display:block;width:56px;height:3px;margin:6px auto 0;background:var(--accent);box-shadow:0 0 12px var(--accent)}
+.btns a{transition:transform .25s,box-shadow .25s}
+.btns a:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(37,99,217,.45)}
+header .in>*{animation:rise .8s ease both}
+header h1{animation-delay:.12s}header .sub{animation-delay:.24s}header .btns{animation-delay:.36s}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#glow{position:fixed;left:0;top:0;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;pointer-events:none;z-index:3;background:radial-gradient(circle,rgba(76,141,255,.18),transparent 65%);opacity:0;transition:opacity .4s}
+header{position:relative;overflow:hidden}
+header::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(76,141,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(76,141,255,.07) 1px,transparent 1px);background-size:56px 56px}
+header .in{position:relative}
+.dot{position:absolute;width:4px;height:4px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent);pointer-events:none;animation:drift 9s ease-in-out infinite}
+header h1{background:linear-gradient(100deg,#8d96a8 30%,#fff 50%,#8d96a8 70%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:rise .8s .12s ease both,shine 6s linear infinite}
+@keyframes shine{from{background-position:100% 0}to{background-position:-150% 0}}
+@media (prefers-reduced-motion:reduce){header h1{color:var(--fg);background:none}#glow,.dot{display:none}}
 </style>
 </head>
 <body>
+<div class="float" aria-hidden="true"><span style="left:6%;top:18%;animation-delay:-0s">📦</span><span style="left:88%;top:28%;animation-delay:-3s">🚚</span><span style="left:10%;top:62%;animation-delay:-6s">🏭</span><span style="left:82%;top:70%;animation-delay:-9s">📊</span><span style="left:48%;top:88%;animation-delay:-12s">🚢</span><span style="left:70%;top:12%;animation-delay:-5s">📈</span></div>
 <nav><div class="in"><b>BJ</b><div class="links"><a href="#about">About</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div></div><div id="bar"></div></nav>
 <header><div class="in"><span class="pill">Aspiring Supply Chain Analyst</span><h1>Bharath J</h1><p class="sub">Supply Chain Management | Operations | Logistics</p><div class="btns"><a class="main" href="#experience">View experience</a><a href="#contact">Contact me</a><a href="https://www.linkedin.com/in/bharath-j-64094b262/">LinkedIn</a></div></div></header>
 <section id="about"><div class="in"><p class="eye">About me</p><h2>From campus to supply chain</h2><div class="about"><p>Business graduate specialising in supply chain management, with internship experience in operations and marketing.</p><p>Based in Bengaluru and looking for Supply Chain Analyst opportunities across supply chain, operations and logistics.</p></div></div></section>
-<section id="experience"><div class="in"><p class="eye">Experience</p><h2>Where I have worked</h2><div class="card"><h3>Intern, business development</h3><p>Hatti Kaapi Food and Beverage Pvt. Ltd.</p><ul><li>Prepared an internship report on business development and market expansion strategies.</li></ul></div><div class="card"><h3>Marketing and Operations Intern</h3><p>GR Infra · Feb 2024 to Mar 2024 · Bangalore</p><ul><li>Skills: business marketing, marketing support.</li></ul></div></div></section>
-<section id="education"><div class="in"><p class="eye">Education</p><h2>What I studied</h2><div class="grid"><div class="card"><h3>PES University and Indiana University of Pennsylvania</h3><p class="blue">MBA, Logistics, Materials and Supply Chain Management</p><p>Oct 2025 to Jan 2027</p><p>18-month collaborative programme in India and the US. Coursework includes Supply Chain Modeling.</p></div><div class="card"><h3>Surana College, Bangalore</h3><p class="blue">Bachelor of Business Administration</p><p>2021 to Jun 2024</p></div><div class="card"><h3>Deeksha Integrated Pre-University</h3><p class="blue">Pre-University, Commerce</p><p>Jun 2019 to May 2021</p></div></div></div></section>
+<section id="experience"><div class="in"><p class="eye">Experience</p><h2>Where I have worked</h2><div class="card"><span class="tile" aria-hidden="true">HK</span><h3>Intern, business development</h3><p>Hatti Kaapi Food and Beverage Pvt. Ltd.</p><ul><li>Prepared an internship report on business development and market expansion strategies.</li></ul></div><div class="card"><span class="tile" aria-hidden="true">GR</span><h3>Marketing and Operations Intern</h3><p>GR Infra · Feb 2024 to Mar 2024 · Bangalore</p><ul><li>Skills: business marketing, marketing support.</li></ul></div></div></section>
+<section id="education"><div class="in"><p class="eye">Education</p><h2>What I studied</h2><div class="grid"><div class="card"><span class="tile" aria-hidden="true">PES</span><h3>PES University and Indiana University of Pennsylvania</h3><p class="blue">MBA, Logistics, Materials and Supply Chain Management</p><p>Oct 2025 to Jan 2027</p><p>18-month collaborative programme in India and the US. Coursework includes Supply Chain Modeling.</p></div><div class="card"><span class="tile" aria-hidden="true">SC</span><h3>Surana College, Bangalore</h3><p class="blue">Bachelor of Business Administration</p><p>2021 to Jun 2024</p></div><div class="card"><span class="tile" aria-hidden="true">DI</span><h3>Deeksha Integrated Pre-University</h3><p class="blue">Pre-University, Commerce</p><p>Jun 2019 to May 2021</p></div></div></div></section>
 <section id="skills"><div class="in"><p class="eye">Skills</p><h2>What I bring</h2><div class="grid"><div class="card"><h3 style="color:var(--accent)">Supply chain</h3><ul><li>Supply chain modelling</li><li>Operations</li><li>Logistics</li></ul></div><div class="card"><h3 style="color:var(--accent)">Business</h3><ul><li>Business development</li><li>Market expansion</li><li>Marketing</li></ul></div><div class="card"><h3 style="color:var(--accent)">Languages</h3><ul><li>English</li><li>Kannada</li><li>Telugu</li><li>Hindi</li></ul></div></div></div></section>
 <div class="connect"><section id="contact"><div class="in"><p class="eye">Contact</p><h2>Let's talk</h2><p>Email: <a href="mailto:bharathj619@gmail.com">bharathj619@gmail.com</a></p><p>LinkedIn: <a href="https://www.linkedin.com/in/bharath-j-64094b262/">linkedin.com/in/bharath-j-64094b262</a></p></div></section>
 </div>
 <footer><div class="in">© 2026 Bharath J</div></footer>
 <script>
 addEventListener('scroll',function(){var d=document.documentElement;document.getElementById('bar').style.width=100*d.scrollTop/Math.max(1,d.scrollHeight-d.clientHeight)+'%'},{passive:true});
+</script>
+<script>
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+var io=new IntersectionObserver(function(list){list.forEach(function(e){if(e.isIntersecting){e.target.animate([{opacity:0,transform:'translateY(40px)'},{opacity:1,transform:'none'}],{duration:700,easing:'ease-out'});io.unobserve(e.target)}})},{threshold:.15});
+document.querySelectorAll('h2,.about,.card').forEach(function(el){io.observe(el)});
+}
+</script>
+<div id="glow" aria-hidden="true"></div>
+<script>
+(function(){
+var h=document.querySelector('header');
+[[8,20],[18,72],[30,12],[72,80],[84,18],[92,58],[60,8],[40,88]].forEach(function(p,i){var d=document.createElement('span');d.className='dot';d.setAttribute('aria-hidden','true');d.style.left=p[0]+'%';d.style.top=p[1]+'%';d.style.animationDelay=-i+'s';h.appendChild(d)});
+var g=document.getElementById('glow');
+if(matchMedia('(pointer:fine)').matches){
+addEventListener('pointermove',function(e){g.style.opacity=1;g.style.transform='translate('+e.clientX+'px,'+e.clientY+'px)'},{passive:true});
+document.documentElement.addEventListener('pointerleave',function(){g.style.opacity=0});
+}
+})();
 </script>
 </body>
 </html>
